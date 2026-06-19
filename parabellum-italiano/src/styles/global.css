@@ -1,0 +1,111 @@
+:root {
+  /* ---- Farger: italiensk fotballkveld ---- */
+  --notte: #0B1F3A;       /* notte-blå bakgrunn, stadionkveld */
+  --notte-light: #142b52;
+  --terracotta: #FF5A36;  /* energi, primær aksent */
+  --terracotta-dark: #e6431f;
+  --crema: #F7F3E8;       /* varm krem, kalkmur */
+  --erba: #1E7A5F;        /* dempet gress-grønn, suksess */
+  --erba-light: #2a9e7c;
+  --giallo: #F2B705;      /* gult kort / advarsel */
+  --rosso: #D6334C;       /* rødt kort / feil */
+  --inchiostro: #1B1B1F;  /* nesten-svart tekst */
+  --bianco: #FFFFFF;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --shadow-card: 0 4px 20px rgba(11, 31, 58, 0.12);
+  --shadow-pop: 0 8px 30px rgba(11, 31, 58, 0.25);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--crema);
+  color: var(--inchiostro);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+body {
+  /* unngå at iOS Safari "gummibånd"-scroller hele siden */
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input {
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Tilgjengelighet: synlig fokus-ring */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.mono-stat {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
